@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ proveedor.Nombre }} | Proveedor{% endblock %}
+
+{% block contenido %}
+<article class="product-detail">
+    <div class="product-banner">
+        {% if proveedor.icono %}
+            <img src="{{ proveedor.icono.url }}" alt="Icono de {{ proveedor.Nombre }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🔮</div>
+        {% endif %}
+        <div class="product-info">
+            <h1>{{ proveedor.Nombre }}</h1>
+            <h3>{{ proveedor.Tipo_Suministro }}</h3>
+            <p>Contacto: **{{ proveedor.Contacto_Principal }}**</p>
+            <p>Teléfono: {{ proveedor.Telefono_Contacto }}</p>
+            <p>Dirección: {{ proveedor.Direccion|linebreaksbr }}</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_Tiendademagia:editar_proveedor' proveedor.id %}" class="btn btn-secondary">✏️ Editar Proveedor</a>
+        <a href="{% url 'app_Tiendademagia:borrar_proveedor' proveedor.id %}" class="btn btn-danger">🗑️ Borrar Proveedor</a>
+    </div>
+
+    <section class="songs-section">
+        <h2>Productos Suministrados ({{ productos.count }})</h2>
+        {% if productos %}
+        <ul class="song-list">
+            {% for producto in productos %}
+            <li><a href="{% url 'app_Tiendademagia:detalle_producto' producto.id %}">{{ producto.Nombre }} - ${{ producto.Precio }}</a></li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este proveedor aún no tiene productos registrados en el inventario.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

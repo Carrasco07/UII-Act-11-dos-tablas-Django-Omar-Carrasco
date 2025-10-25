@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ producto.Nombre }} | Tienda de Magia{% endblock %}
+
+{% block contenido %}
+<article class="product-detail">
+    <div class="product-banner">
+        {% if producto.URL_imagen %}
+            <img src="{{ producto.URL_imagen.url }}" alt="Imagen de {{ producto.Nombre }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">🔮</div>
+        {% endif %}
+        <div class="product-info">
+            <h1>{{ producto.Nombre }}</h1>
+            <h3>Tipo: {{ producto.Tipo_de_producto }}</h3>
+            <p class="price-tag">Precio: **${{ producto.Precio }}**</p>
+            <p class="stock-info">Stock: {{ producto.Stock }} unidades</p>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_Tiendademagia:editar_producto' producto.id %}" class="btn btn-secondary">✏️ Editar Artículo</a>
+        <a href="{% url 'app_Tiendademagia:borrar_producto' producto.id %}" class="btn btn-danger">🗑️ Desechar</a>
+    </div>
+
+    <section class="description-section">
+        <h2>Descripción Mágica</h2>
+        <p>{{ producto.Descripcion|linebreaks }}</p>
+    </section>
+
+    <section class="supplier-section">
+        <h2>Información del Proveedor</h2>
+        <div class="supplier-details">
+            <p><strong>Suministrado por:</strong> {{ producto.proveedor.Nombre }}</p>
+            <p><strong>Tipo de Suministro:</strong> {{ producto.proveedor.Tipo_Suministro }}</p>
+            <p><strong>Contacto Principal:</strong> {{ producto.proveedor.Contacto_Principal }}</p>
+        </div>
+    </section>
+
+</article>
+{% endblock %}

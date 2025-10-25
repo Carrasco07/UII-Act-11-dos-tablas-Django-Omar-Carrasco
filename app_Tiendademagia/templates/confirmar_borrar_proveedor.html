@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Eliminar Proveedor | Tienda de Magia{% endblock %}
+
+{% block contenido %}
+<h2>¿Estás seguro de que quieres borrar al proveedor "{{ proveedor.Nombre }}"?</h2>
+<p>
+    ¡Cuidado! Esta acción **eliminará irreversiblemente** a este proveedor y **todos** los productos asociados a él ({{ proveedor.productos_suministrados.count }} productos) debido a la relación de base de datos.
+</p>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="actions">
+        <button type="submit" class="btn btn-danger">Sí, Borrar Permanentemente</button>
+        <a href="{% url 'app_Tiendademagia:detalle_proveedor' proveedor.id %}" class="btn">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
